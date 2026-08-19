@@ -1,7 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 #create Pydantic model (schema) for pydantic to orm (database) model mapping
 class Person(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     first_name: str = None
     last_name: str = None
@@ -9,7 +11,3 @@ class Person(BaseModel):
     gender: str
     ip_address: str = None
     country_code: str
-    
-    class Config:
-        # config to make it compatible with orm model
-        orm_mode = True

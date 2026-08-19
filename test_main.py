@@ -1,6 +1,19 @@
+import json
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.database import SessionLocal, engine
+from app import models
+
+models.Base.metadata.drop_all(bind=engine)
+models.Base.metadata.create_all(bind=engine)
+
+db = SessionLocal()
+with open("data.json", "r") as f:
+    for row in json.load(f):
+        db.add(models.Person(**row))
+    db.commit()
+db.close()
 
 client = TestClient(app)
 
