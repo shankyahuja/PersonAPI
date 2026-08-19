@@ -1,6 +1,6 @@
 #Import the SQLAlchemy parts
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 #Create a database URL for SQLAlchemy. the SQlite database file will be stored as app.db
